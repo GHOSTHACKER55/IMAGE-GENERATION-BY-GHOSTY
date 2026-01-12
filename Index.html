@@ -3,16 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <title>Ghosty AI Image Maker</title>
+
+<!-- Google Font -->
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
 <style>
 body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
   background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   color: #fff;
 }
 .container {
@@ -66,25 +69,35 @@ img {
   <h1>Ghosty AI Image Maker</h1>
   <p>Enter a description and generate a real AI image.</p>
   <textarea id="prompt" placeholder="Example: cyber ghost hacker logo, neon green, dark background"></textarea>
+  
+  <!-- Generate Image Button -->
   <button onclick="generateImage()">Generate Image</button>
+
+  <!-- Image Container -->
   <div id="imageContainer"></div>
+
+  <!-- Get Prompt Button -->
   <button onclick="goToPrompt()" style="margin-top:15px;">Get Prompt</button>
 </div>
 
 <script>
 function generateImage() {
   const prompt = document.getElementById("prompt").value.trim();
-  if (!prompt) { alert("Please enter a prompt"); return; }
+  if (!prompt) { 
+    alert("Please enter a prompt"); 
+    return; 
+  }
 
   // Pollinations AI free image API
   const imgUrl = "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) + "?width=512&height=512";
 
-  const imgTag = `<img src="${imgUrl}" alt="AI Image">`;
-  document.getElementById("imageContainer").innerHTML = imgTag;
+  // Show image
+  document.getElementById("imageContainer").innerHTML = `<img src="${imgUrl}" alt="AI Image">`;
 }
 
-// Go to page 2
+// Go to Page 2 (prompt generator)
 function goToPrompt() {
+  // Use exact file name
   window.location.href = "prompt.html";
 }
 </script>
